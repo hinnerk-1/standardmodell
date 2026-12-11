@@ -25,5 +25,12 @@ Lehren aus früheren Modellen (nicht wiederholen):
 ## Technik
 Statisch ohne Build: `index.html`, `style.css`, `daten.js`, `szenen.js`, `kammer.js`, `seite.js`. Repo `hinnerk-1/standardmodell` (öffentlich), GitHub Pages aus `main` /: https://hinnerk-1.github.io/standardmodell/. Push über gh-Helfer im Repo. Commits deutsch, kurz.
 
-## Stand
-11.12.2026: Auftrag angelegt, Bau läuft.
+## Stand (11.12.2026)
+Fertig und online: Nebelkammer (Canvas, 17 Tröpfchen, Ansichten Gruppen/Masse/Ladung/Spin/Kräfte, Spuren je Teilchen, gelegentliche Höhenstrahlungs-Myonen), Etikett mit Führungslinie, Steckbrief mit 15 gezeichneten Alltagsszenen und Grenze des Vergleichs, Lernweg in 4 Schritten, Baukasten (Baryonen, Antibaryonen, Mesonen, Farbneutralität), Übungen in der Kammer (Kräfte, Steckbrief) und Ladung von Hadronen, 10 Stolpersteine mit Erklärbild.
+
+## Geprüft
+Bildschirmfotos in Chrome bei 1180×820, 820×1180 und 390×844: gewähltes Teilchen in allen Ansichten, Übung in der Kammer (falsche Antwort), Baukasten (Pion), aufgedeckte Stolpersteine, ganze Seite. Mausrad-Test: nach Klick in die Kammer scrollt die Seite weiter. Keine Seitenfehler.
+
+## Offen / Ideen
+- Auf echtem iPhone/iPad Tippen auf die Tröpfchen prüfen.
+- Optional: Antiteilchen in der Kammer umschaltbar; Feynman-Diagramm-Ansicht mit Hinweis „keine Bahnen“.

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Teilchenkammer · Standardmodell</title>
+<meta name="description" content="Interaktive Lernseite zum Standardmodell der Teilchenphysik: 17 Elementarteilchen als Tröpfchen in einer Nebelkammer, mit Spuren, Steckbriefen, Hadronen-Baukasten, Übungen und Stolpersteinen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+ <div><p class="kicker">Physik · Teilchenphysik, Sek II</p><h1>Die Teilchen&shy;kammer</h1></div>
+ <p class="unter">17 Elementarteilchen, von innen nach außen: Higgs, Austauschteilchen, Leptonen, Quarks. Tippe ein Tröpfchen an und sieh seine Spur im Nebel.</p>
+</header>
+
+<main>
+<section class="held" aria-label="Das Standardmodell als Nebelkammer">
+ <div class="kspalte">
+  <div class="kammer" id="kammer"><canvas aria-hidden="true"></canvas><div class="treffer" role="group" aria-label="Teilchen wählen"></div><div class="etikett" hidden></div></div>
+  <div class="spur" id="spur" aria-live="polite"></div>
+ </div>
+ <aside class="feld" aria-label="Ansicht und Steckbrief">
+  <div class="seg" role="group" aria-label="Tröpfchen zeigen">
+   <button type="button" data-a="gruppen" aria-pressed="true">Gruppen</button>
+   <button type="button" data-a="masse" aria-pressed="false">Masse</button>
+   <button type="button" data-a="ladung" aria-pressed="false">Ladung</button>
+   <button type="button" data-a="spin" aria-pressed="false">Spin</button>
+   <button type="button" data-a="kraefte" aria-pressed="false">Kräfte</button>
+  </div>
+  <div class="legende" id="legende"></div>
+  <article class="detail" id="detail"></article>
+ </aside>
+</section>
+
+<section class="band" aria-labelledby="h-weg">
+ <h2 id="h-weg">In vier Schritten durchs Standardmodell</h2>
+ <ol class="weg">
+  <li><b>Alles um dich</b><p>Up-Quark, Down-Quark und Elektron reichen für alle Atome. Dazu kommt das Elektron-Neutrino.</p></li>
+  <li><b>Drei Generationen</b><p>Jede Sorte gibt es dreimal – gleiche Ladungen, nur schwerer. Die schweren zerfallen schnell.</p></li>
+  <li><b>Ladungen ordnen</b><p>Wer eine Ladung trägt, macht bei der passenden Wechselwirkung mit: Farbladung → stark, elektrische → elektromagnetisch, schwache → schwach.</p></li>
+  <li><b>Masse</b><p>Das Higgs-Feld gibt den Elementarteilchen ihre Ruhemasse. Die Masse von Protonen stammt aber fast ganz aus Bindungsenergie.</p></li>
+ </ol>
+</section>
+
+<section class="band" aria-labelledby="h-bau">
+ <h2 id="h-bau">Baukasten: Hadronen aus Quarks</h2>
+ <p class="sub">Setze drei Quarks oder ein Quark mit einem Antiquark zusammen. Die elektrische Ladung rechnet mit, die Farbladung muss sich aufheben.</p>
+ <div class="bau flaeche">
+  <svg class="hadron" id="hadron" viewBox="0 0 240 240" role="img" aria-label="Hadron"></svg>
+  <div class="bauteile">
+   <div class="qk" role="group" aria-label="Quarks hinzufügen">
+    <button type="button" data-q="u">u</button><button type="button" data-q="d">d</button><button type="button" data-q="s">s</button>
+    <button type="button" data-q="U" aria-label="Anti-Up"><span class="ob">u</span></button><button type="button" data-q="D" aria-label="Anti-Down"><span class="ob">d</span></button><button type="button" data-q="S" aria-label="Anti-Strange"><span class="ob">s</span></button>
+   </div>
+   <p class="summe" id="summe"></p>
+   <p class="ergebnis" id="ergebnis"></p>
+   <div class="zeile"><button type="button" class="knopf" id="bau-weg">Zurück</button><button type="button" class="knopf" id="bau-neu">Leeren</button><button type="button" class="knopf" id="bau-p">Proton</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-ueb">
+ <h2 id="h-ueb">Üben</h2>
+ <p class="sub">Bei den ersten beiden Übungen antwortest du direkt in der Kammer: Die Aufgabe erscheint unter ihr.</p>
+ <div class="ueb">
+  <div class="flaeche ukarte"><h3>Wer vermittelt was?</h3><p>Austauschteilchen und Higgs in der Kammer finden.</p><button type="button" class="knopf voll" data-ueb="kraft">Starten</button></div>
+  <div class="flaeche ukarte"><h3>Steckbrief-Suche</h3><p>Ein Teilchen nach Generation, Ladung oder Masse finden.</p><button type="button" class="knopf voll" data-ueb="steck">Starten</button></div>
+  <div class="flaeche ukarte" id="lad"><h3>Ladung von Hadronen</h3><p id="lad-frage">Welche elektrische Ladung hat das Hadron?</p><div class="wahl4" id="lad-wahl"></div><p class="rueck" id="lad-rueck" aria-live="polite"></p></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-st">
+ <h2 id="h-st">Stolpersteine: Stimmt das?</h2>
+ <p class="sub">Diese Sätze hört man oft. Entscheide erst selbst, dann aufdecken.</p>
+ <div class="steine" id="steine"></div>
+</section>
+
+<footer class="fuss">Daten: Particle Data Group 2024, KATRIN 2025 · Quellen zu den Stolpersteinen in <a href="https://github.com/hinnerk-1/standardmodell/blob/main/RECHERCHE.md">RECHERCHE.md</a></footer>
+</main>
+
+<script src="daten.js"></script>
+<script src="szenen.js"></script>
+<script src="kammer.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
