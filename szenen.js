@@ -111,7 +111,7 @@ lampe: svg(H('lb', '#141826', '#262b3d'),
   <text x="200" y="160" class="sl">Licht = viele Photonen</text>`),
 kleber: svg(H('kb', '#f1ece2', '#d8cfbf'),
  `<rect width="320" height="180" fill="url(#kb)"/><rect y="140" width="320" height="40" fill="#c4b49c"/>
-  <g transform="rotate(-18 100 100)"><rect x="40" y="80" width="110" height="40" rx="8" fill="#f2f2f2" stroke="#b8b8b8" stroke-width="2"/><rect x="58" y="86" width="60" height="28" rx="4" fill="#e85d4a"/><text x="88" y="105" style="font:700 14px Figtree,sans-serif;fill:#fff;text-anchor:middle">KLEBER</text><path d="M150 92 L166 96 L166 104 L150 108Z" fill="#cfcfcf"/><path d="M166 98 L178 100 L166 102Z" fill="#999"/></g>
+  <g transform="rotate(-18 100 100)"><rect x="40" y="80" width="110" height="40" rx="8" fill="#f2f2f2" stroke="#b8b8b8" stroke-width="2"/><rect x="58" y="86" width="60" height="28" rx="4" fill="#e85d4a"/><text x="88" y="105" style="font:700 14px 'Fira Sans',sans-serif;fill:#fff;text-anchor:middle">KLEBER</text><path d="M150 92 L166 96 L166 104 L150 108Z" fill="#cfcfcf"/><path d="M166 98 L178 100 L166 102Z" fill="#999"/></g>
   <circle cx="186" cy="124" r="5" fill="#f6f0d8" stroke="#d6cfb0"/>
   <circle cx="252" cy="78" r="48" fill="#2a2036"/>${quarks(252, 80, 30, ['u', 'u', 'd'])}
   <text x="252" y="146" class="sl dunkel">Gluonen halten Quarks</text>`),

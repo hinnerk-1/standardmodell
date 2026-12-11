@@ -97,10 +97,10 @@ window.Kammer = function (wrap, opt) {
     g.beginPath(); g.arc(C, C, R, 0, 7); g.lineWidth = Math.max(3, R * .018); const lg = g.createLinearGradient(C - R, C - R, C + R, C + R); lg.addColorStop(0, 'rgba(240,232,255,.55)'); lg.addColorStop(.5, 'rgba(140,120,170,.35)'); lg.addColorStop(1, 'rgba(60,45,80,.6)'); g.strokeStyle = lg; g.stroke();
     saat = 5; for (let i = 0; i < 160; i++) { const a = zufall() * 7, r = R * (.955 - zufall() * .05), s = R * (.003 + zufall() * .008), x = C + Math.cos(a) * r, y = C + Math.sin(a) * r; g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = 'rgba(230,222,245,.22)'; g.fill(); g.beginPath(); g.arc(x - s * .3, y - s * .3, s * .35, 0, 7); g.fillStyle = 'rgba(255,255,255,.4)'; g.fill(); }
     /* Beschriftung der Ringe und Generationen */
-    const fs = Math.max(11, R * .036); g.font = `600 ${fs}px Figtree, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const fs = Math.max(11, R * .036); g.font = `600 ${fs}px "Fira Sans", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = 'rgba(214,204,230,.78)';
     [['Quarks', .80], ['Leptonen', .58]].concat(R > 220 ? [['Austauschteilchen', .34]] : []).forEach(([s, r]) => g.fillText(s, C, C - r * R));
-    g.fillStyle = 'rgba(214,204,230,.62)'; g.font = `500 ${fs}px Figtree, sans-serif`;
+    g.fillStyle = 'rgba(214,204,230,.62)'; g.font = `500 ${fs}px "Fira Sans", sans-serif`;
     SEKTOR.forEach((a, i) => { const r = .925; const x = C + Math.cos(rad(a)) * r * R, y = C + Math.sin(rad(a)) * r * R; g.save(); g.translate(x, y); let w = rad(a) + Math.PI / 2; if (Math.sin(rad(a)) > 0) w += Math.PI; g.rotate(w); g.fillText(`${i + 1}. Generation`, 0, 0); g.restore(); });
     return o;
   }
@@ -127,10 +127,10 @@ window.Kammer = function (wrap, opt) {
     if (ans === 'kraefte') { [['s', -90], ['e', 150], ['w', 30]].forEach(([k, a]) => { const px = x + Math.cos(rad(a)) * r * 1.32, py = y + Math.sin(rad(a)) * r * 1.32; ctx.beginPath(); ctx.arc(px, py, Math.max(3, r * .24), 0, 7); if (t.ww.includes(k)) { ctx.fillStyle = WWF[k][2]; ctx.fill(); } else { ctx.strokeStyle = 'rgba(230,220,245,.25)'; ctx.lineWidth = 1; ctx.stroke(); } }); }
     /* Symbol */
     const fs = Math.max(13, r * (t.sub ? 1.0 : 1.12));
-    ctx.fillStyle = '#1a1022'; ctx.font = `600 ${fs}px Spectral, Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    if (t.sub) { ctx.fillText(t.sym, x - fs * .16, y - fs * .04); ctx.font = `600 ${fs * .55}px Spectral, Georgia, serif`; ctx.fillText(t.sub, x + fs * .3, y + fs * .22); } else ctx.fillText(t.sym, x, y + fs * .02);
+    ctx.fillStyle = '#1a1022'; ctx.font = `600 ${fs}px "Noto Serif Display", Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (t.sub) { ctx.fillText(t.sym, x - fs * .16, y - fs * .04); ctx.font = `600 ${fs * .55}px "Noto Serif Display", Georgia, serif`; ctx.fillText(t.sub, x + fs * .3, y + fs * .22); } else ctx.fillText(t.sym, x, y + fs * .02);
     /* Wert darunter (nur bei genug Platz) */
-    if (R > 230 && ans !== 'gruppen' && ans !== 'kraefte') { const w = ans === 'masse' ? t.m : ans === 'ladung' ? t.q : t.spin; ctx.font = `500 ${Math.max(12, R * .03)}px "Red Hat Mono", monospace`; ctx.fillStyle = 'rgba(240,234,248,.9)'; ctx.fillText(w, x, y + r * (ans === 'masse' ? 1.75 : 1.55)); }
+    if (R > 230 && ans !== 'gruppen' && ans !== 'kraefte') { const w = ans === 'masse' ? t.m : ans === 'ladung' ? t.q : t.spin; ctx.font = `500 ${Math.max(12, R * .03)}px "Fira Mono", monospace`; ctx.fillStyle = 'rgba(240,234,248,.9)'; ctx.fillText(w, x, y + r * (ans === 'masse' ? 1.75 : 1.55)); }
     if (m) { ctx.beginPath(); ctx.arc(x, y, r * 1.22, 0, 7); ctx.strokeStyle = m === 'ok' ? '#7ef0a8' : '#ff7a7a'; ctx.lineWidth = 3; ctx.stroke(); }
     if (hover === t.id && !gew) { ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, 7); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5; ctx.stroke(); }
     ctx.restore();

@@ -13,7 +13,7 @@ Interaktive Lernseite für Lernende der Sek II: Die 17 Elementarteilchen des Sta
 5. **Stolpersteine** als Karten (Zitat, Aufdecken, Erklärbild): erst Beispiel, dann kurze Erklärung, dann Fachbegriff. Recherche in `RECHERCHE.md`.
 
 ## Gestaltung
-Organische Umgebung: Nebelkammer – Alkoholnebel, Tröpfchenspuren wie Fäden im Tau. Die Umgebung ist Mittel zum Zweck: Spuren zeigen Ladung (Krümmungsrichtung), Masse/Lebensdauer (Länge, Knick), Neutralität (keine Spur). Eigene Farben (dunkle Pflaume, Nebelsilber, Gruppenfarben), Schriften Spectral / Figtree / Red Hat Mono. Orientierung an der Codesonne (rundes System als Held, fast fotorealistisch, sparsames Leuchten), ohne sie zu kopieren.
+Organische Umgebung: Nebelkammer – Alkoholnebel, Tröpfchenspuren wie Fäden im Tau. Die Umgebung ist Mittel zum Zweck: Spuren zeigen Ladung (Krümmungsrichtung), Masse/Lebensdauer (Länge, Knick), Neutralität (keine Spur). Eigene Farben (dunkle Pflaume, Nebelsilber, Gruppenfarben), Schriften Noto Serif Display / Fira Sans / Fira Mono (eigene, nicht die der Zelle). Orientierung an der Codesonne (rundes System als Held, fast fotorealistisch, sparsames Leuchten), ohne sie zu kopieren.
 
 Lehren aus früheren Modellen (nicht wiederholen):
 - kein Website-Kopf mit Navigation; System + Steuerung + Wirkung (Etikett, Szene, Werte) auf einem Bildschirm bei 1180×820, 820×1180, 390×844;
