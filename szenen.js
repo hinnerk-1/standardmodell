@@ -83,7 +83,7 @@ hand: svg(H('hb2', '#20243a', '#3d3550'),
    <rect x="-38" y="-128" width="17" height="62" rx="8.5"/><rect x="-19" y="-142" width="17" height="76" rx="8.5"/>
    <rect x="0" y="-138" width="17" height="72" rx="8.5"/><rect x="19" y="-122" width="16" height="56" rx="8"/></g>
    <path d="M-38 -68 L38 -68" stroke="#e9c3a3" stroke-width="5"/><path d="M-28 -40 C-12 -30 14 -30 30 -44" stroke="#c99a7a" stroke-width="1.5" fill="none"/></g>
-  <text x="160" y="22" class="sl">Myonen aus der Höhenstrahlung</text>`),
+  <rect x="68" y="8" width="184" height="22" rx="11" fill="#20243a" opacity=".9"/><text x="160" y="23" class="sl">Myonen aus der Höhenstrahlung</text>`),
 daumen: svg(H('nb', '#0e1330', '#2a2550') + R('su', '#fff6c2', '#ff9d2e', .5, .5) + R('er', '#5fa0d8', '#1f4f7f', .4, .35),
  `<rect width="320" height="180" fill="url(#nb)"/><circle cx="40" cy="90" r="46" fill="url(#su)"/><circle cx="40" cy="90" r="60" fill="#ffb64a" opacity=".25" filter="url(#wei)"/>
   ${[60, 76, 90, 104, 120].map(y => `<line x1="84" y1="${y + (y - 90) * .1}" x2="320" y2="${y + (y - 90) * .6}" stroke="#fff3b0" stroke-width="1.2" stroke-dasharray="5 5" opacity=".75"/>`).join('')}
