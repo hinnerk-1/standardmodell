@@ -84,5 +84,7 @@
 <script src="szenen.js"></script>
 <script src="kammer.js"></script>
 <script src="seite.js"></script>
+<script>/* iOS: Doppeltipp-Zoom sicher abfangen (auch in Apps); der zweite Tipp wirkt trotzdem */
+{let t0=0;document.addEventListener('touchend',e=>{if(e.touches.length)return;const n=performance.now(),el=e.target;if(n-t0<380&&!el.closest('input,textarea,select,canvas')){e.preventDefault();el.click&&el.click()}t0=n},{passive:false})}</script>
 </body>
 </html>
