@@ -83,7 +83,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .knopf:hover{background:rgba(255,255,255,.12)}
 .knopf.voll{width:100%}
 .zeile{display:flex;flex-wrap:wrap;gap:8px}
-.bau .zeile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px}
+.bau .zeile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
 .ob{text-decoration:overline;text-decoration-thickness:2px;text-underline-offset:0}
 
 .bau{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center}
@@ -99,6 +99,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .ukarte{display:flex;flex-direction:column;gap:8px}
 .ukarte h3{font-size:22px}.ukarte p{margin:0;color:var(--leise)}
 .ukarte .knopf{margin-top:auto}
+.ukarte .wahl4{margin-top:auto}
 .wahl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .wahl4 button{min-height:44px;border-radius:12px;border:1px solid rgba(240,230,255,.28);background:rgba(255,255,255,.06);font:500 17px var(--mono);cursor:pointer}
 .wahl4 button.ok{background:#2d6b4a;border-color:#8ef0b2}.wahl4 button.nein{background:#6b2d36;border-color:#ff9a9a}
@@ -107,7 +108,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 
 .steine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .stein{padding:16px;border-radius:20px;background:var(--karte);border:1px solid var(--linie);display:flex;flex-direction:column;gap:12px}
-.stein q{font:600 19px/1.3 var(--serif);quotes:"„" "“"}
+.stein q{font:600 19px/1.3 var(--serif);quotes:"„" "“";min-height:calc(3 * 1.3em)}
 .stein .knopf{align-self:flex-start}
 .stein .loes[hidden]{display:none}
 .stein .loes{display:flex;flex-direction:column;gap:8px;font-size:15.5px;color:var(--leise)}
@@ -117,6 +118,9 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .stein svg .q{font:700 13px var(--serif);fill:#1a1022;text-anchor:middle;dominant-baseline:middle}
 .fuss{margin:48px 0 32px;padding-top:16px;border-top:1px solid var(--linie);color:var(--leise);font-size:14px}
 
+/* Breite Bildschirme: Szene flacher, damit der Steckbrief samt Grenze ohne Scrollen passt */
+@media (min-width:961px){.feld .szene{aspect-ratio:2/1}}
+.spur small{display:block;margin-top:2px;font-size:13.5px;color:var(--leise)}
 /* ---------- iPad hoch und schmaler ---------- */
 @media (max-width:960px){
  .kopf{display:block}.unter{text-align:left;margin-top:4px}
@@ -137,11 +141,11 @@ h1{font-size:clamp(28px,3.4vw,40px)}
  .held{gap:8px}
  .kspalte,.feld{display:contents}
  .kammer{order:1;height:calc(100vw - 32px)}
- .seg{order:2}
- .spur{order:5;font-size:14.5px}
- .spur.aufgabe{order:2}
- .legende{order:3}
- .detail{order:4;display:flex;align-items:stretch;margin-top:4px}
+ .kammer{order:1}
+ .spur,.spur.aufgabe{order:2;font-size:14.5px}
+ .seg{order:3}
+ .legende{order:4}
+ .detail{order:5;display:flex;align-items:stretch;margin-top:4px}
  .detail .dtext{display:contents}
  .detail .dkopf{order:1}.detail .szene{order:2}.detail .werte{order:3}.detail .satz{order:4}.detail .wwz{order:5}.detail .grenze{order:6}
  .detail h2{font-size:26px}

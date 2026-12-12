@@ -14,6 +14,8 @@ for (const t of T) {
   t.x = Math.cos(rad(a)) * r; t.y = Math.sin(rad(a)) * r; t.a = a;
 }
 const nachId = Object.fromEntries(T.map(t => [t.id, t]));
+/* Abstand zum nächsten Nachbarn (Einheitskoordinaten): begrenzt die Tippflächen, damit sie sich nicht überlappen */
+for (const t of T) t.nb = Math.min(...T.filter(u => u !== t).map(u => Math.hypot(u.x - t.x, u.y - t.y)));
 
 /* ---------- Farben je Ansicht ---------- */
 const mix = (a, b, k) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
@@ -77,7 +79,7 @@ window.Kammer = function (wrap, opt) {
     cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr); cv.style.width = cv.style.height = S + 'px';
     const l = (w - S) / 2, o = (h - S) / 2; cv.style.left = hit.style.left = l + 'px'; cv.style.top = hit.style.top = o + 'px'; hit.style.width = hit.style.height = S + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for (const t of T) { const b = knopf[t.id], d = Math.max(44, t.rr * R * 2.3); Object.assign(b.style, {width: d + 'px', height: d + 'px', left: (C + t.x * R - d / 2) + 'px', top: (C + t.y * R - d / 2) + 'px'}); }
+    for (const t of T) { const b = knopf[t.id], d = Math.max(t.rr * R * 2.1, Math.min(Math.max(44, t.rr * R * 2.3), t.nb * R * .98)); Object.assign(b.style, {width: d + 'px', height: d + 'px', left: (C + t.x * R - d / 2) + 'px', top: (C + t.y * R - d / 2) + 'px'}); }
     basis = grund(dpr); setzeEtikett(); zeichne(performance.now());
   }
   /* statischer Grund: Kammerboden, Nebel, Rand mit Kondenstropfen, Ordnungslinien */
@@ -101,13 +103,15 @@ window.Kammer = function (wrap, opt) {
     g.fillStyle = 'rgba(214,204,230,.78)';
     [['Quarks', .80], ['Leptonen', .58]].concat(R > 220 ? [['Austauschteilchen', .34]] : []).forEach(([s, r]) => g.fillText(s, C, C - r * R));
     g.fillStyle = 'rgba(214,204,230,.62)'; g.font = `500 ${fs}px "Fira Sans", sans-serif`;
-    SEKTOR.forEach((a, i) => { const r = .925; const x = C + Math.cos(rad(a)) * r * R, y = C + Math.sin(rad(a)) * r * R; g.save(); g.translate(x, y); let w = rad(a) + Math.PI / 2; if (Math.sin(rad(a)) > 0) w += Math.PI; g.rotate(w); g.fillText(`${i + 1}. Generation`, 0, 0); g.restore(); });
+    SEKTOR.forEach((a, i) => { const r = .925; const x = C + Math.cos(rad(a)) * r * R, y = C + Math.sin(rad(a)) * r * R; g.save(); g.translate(x, y); let w = rad(a) + Math.PI / 2; if (Math.sin(rad(a)) > 0) w += Math.PI; g.rotate(w); const tx = `${i + 1}. Generation`, tw = g.measureText(tx).width + fs; g.fillStyle = 'rgba(19,14,26,.82)'; g.beginPath(); g.roundRect(-tw / 2, -fs * .8, tw, fs * 1.6, fs * .8); g.fill(); g.fillStyle = 'rgba(214,204,230,.72)'; g.fillText(tx, 0, 0); g.restore(); });
     return o;
   }
 
   function perle(t, jetzt) {
     const x = C + t.x * R, y = C + t.y * R, r = t.rr * R, gew = sel === t.id, f = farbe(t, ans), m = mark[t.id];
     const ruhig = sel && !gew && !m;
+    /* ruhige Perlen bleiben deckend: Spuren laufen sichtbar darunter, nicht hindurch */
+    if (ruhig) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#1b1424'; ctx.fill(); }
     ctx.save(); ctx.globalAlpha = ruhig ? .62 : 1;
     /* Schatten auf dem Kammerboden */
     ctx.beginPath(); ctx.ellipse(x + r * .18, y + r * .32, r * 1.02, r * .9, 0, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();

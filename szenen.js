@@ -2,7 +2,7 @@
 {
 const H = (a, b, c) => `<linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
 const R = (a, b, c, cx = .35, cy = .3) => `<radialGradient id="${a}" cx="${cx}" cy="${cy}" r=".75"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-const svg = (defs, inner) => `<svg viewBox="0 0 320 180" role="img" aria-hidden="true"><defs>${defs}<filter id="wei"><feGaussianBlur stdDeviation="3"/></filter></defs>${inner}</svg>`;
+const svg = (defs, inner) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><defs>${defs}<filter id="wei"><feGaussianBlur stdDeviation="3"/></filter></defs>${inner}</svg>`;
 const quarks = (cx, cy, r, s) => { const p = [[0, -.42], [-.38, .26], [.38, .26]]; const f = ['#ff6b6b', '#5fd38d', '#6aa8ff'];
   return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255,236,214,.16)" stroke="rgba(255,240,225,.75)" stroke-width="1.5"/>` +
   p.map(([x, y], i) => `<path d="M${cx + x * r} ${cy + y * r} Q${cx} ${cy} ${cx + p[(i + 1) % 3][0] * r} ${cy + p[(i + 1) % 3][1] * r}" stroke="rgba(255,240,225,.45)" stroke-width="1.4" fill="none" stroke-dasharray="2 3"/>`).join('') +
@@ -46,14 +46,14 @@ flugzeug: svg(H('hb', '#0d1a3a', '#6a8fc4'),
   ${[[150, 0, 120, 70], [150, 0, 160, 75], [150, 0, 190, 72], [120, 70, 96, 112], [120, 70, 128, 118], [160, 75, 150, 124], [160, 75, 176, 128], [190, 72, 214, 118], [190, 72, 236, 108]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#ffe7a3" stroke-width="1.4" opacity=".8"/>`).join('')}
   <circle cx="150" cy="2" r="4" fill="#fff3c4"/>
   <g transform="translate(232 44) rotate(-8)"><path d="M-42 0 C-30 -6 20 -6 40 -2 C46 0 46 3 40 4 C20 7 -30 6 -42 0Z" fill="#eef2f7"/><path d="M-6 0 L-24 22 L-14 22 L10 2Z" fill="#c8d2de"/><path d="M-6 -2 L-18 -16 L-10 -16 L8 -3Z" fill="#c8d2de"/><path d="M-38 -1 L-46 -14 L-38 -14 L-30 -2Z" fill="#c8d2de"/></g>
-  <text x="160" y="170" class="sl">Teilchenschauer in der Luft</text>`),
+  <text x="160" y="164" class="sl">Teilchenschauer in der Luft</text>`),
 ring: svg(H('rb', '#9ec5e8', '#dfeaf2') + H('rf', '#7aa35c', '#4f7a3c'),
  `<rect width="320" height="180" fill="url(#rb)"/><path d="M0 70 L40 40 L80 62 L120 34 L170 66 L210 44 L260 70 L320 50 V90 H0Z" fill="#8296a8"/>
   <rect y="86" width="320" height="94" fill="url(#rf)"/><path d="M0 120 L320 104 M0 150 L320 132" stroke="#6f9650" stroke-width="2"/>
   <rect x="64" y="96" width="14" height="10" fill="#e8dccb"/><path d="M62 96 L71 89 L80 96Z" fill="#a04a3a"/><rect x="238" y="100" width="16" height="11" fill="#e8dccb"/><path d="M236 100 L246 92 L256 100Z" fill="#a04a3a"/>
   <ellipse cx="160" cy="134" rx="128" ry="34" fill="none" stroke="#ffd76b" stroke-width="3" stroke-dasharray="7 5"/>
   <circle cx="288" cy="134" r="4" fill="#fff6c9"/><circle cx="32" cy="134" r="4" fill="#fff6c9"/>
-  <text x="160" y="172" class="sl">27 km Ring, 100 m unter der Erde</text>`),
+  <text x="160" y="164" class="sl">27 km Ring, 100 m unter der Erde</text>`),
 detektor: svg(R('db', '#2f3b55', '#111726', .5, .5),
  `<rect width="320" height="180" fill="#151b29"/>
   ${[78, 64, 50, 36, 22].map((r, i) => `<circle cx="150" cy="90" r="${r}" fill="${['#4a5670', '#6b5a3a', '#3f6a6a', '#525a78', '#2b3450'][i]}" stroke="#1a2030" stroke-width="2"/>`).join('')}
@@ -61,7 +61,7 @@ detektor: svg(R('db', '#2f3b55', '#111726', .5, .5),
   <path d="M150 90 Q172 70 214 52 M150 90 Q132 64 118 28 M150 90 Q178 104 226 118 M150 90 L120 132" stroke="#ffe98a" stroke-width="2" fill="none"/>
   <circle cx="156" cy="86" r="2.5" fill="#ff8a5c"/><path d="M156 86 Q170 92 190 108 M156 86 L176 72" stroke="#ff8a5c" stroke-width="1.6" fill="none"/>
   <g transform="translate(270 138)"><circle cy="-30" r="6" fill="#e6d3c0"/><rect x="-6" y="-24" width="12" height="22" rx="4" fill="#5b8bd6"/><rect x="-5" y="-3" width="4" height="18" fill="#30476e"/><rect x="1" y="-3" width="4" height="18" fill="#30476e"/></g>
-  <text x="312" y="170" class="sl" style="text-anchor:end">Mensch zum Vergleich</text>`),
+  <text x="312" y="164" class="sl" style="text-anchor:end">Mensch zum Vergleich</text>`),
 'waage-gold': waage(punkt('t', '#f2977f'), `${kugeln(1, ['#f3cd6e'], 16)}<text y="-24" class="st">Goldatom</text>`, .15),
 'waage-tau': waage(punkt('τ', '#6fd0b9'), `${kugeln(1, ['#e8a08f'], 11)}<text y="-20" class="st">Proton</text>`, .9),
 'waage-z': waage(punkt('Z', '#b7a2ff'), `${kugeln(16, ['#e8a08f', '#a9bde0'], 4)}<text y="-26" class="st">≈ 97 Protonen</text>`, 0),
@@ -73,7 +73,7 @@ steckdose: svg(H('sw', '#efe6da', '#d9ccbb'),
   <circle cx="236" cy="66" r="44" fill="#fff2b0" opacity=".35" filter="url(#wei)"/><path d="M222 92 h28 v-8 c0-10 16-18 16-34 a30 30 0 0 0 -60 0 c0 16 16 24 16 34z" fill="#ffe89a" stroke="#d8b860" stroke-width="2"/>
   <rect x="224" y="92" width="24" height="12" rx="3" fill="#9a9aa6"/>
   ${[0, 1, 2, 3, 4].map(i => `<circle cx="${132 + i * 18}" cy="${120 + Math.sin(i) * 14}" r="3" fill="#6aa8ff"/>`).join('')}
-  <text x="160" y="170" class="sl dunkel">Elektronen im Kabel</text>`),
+  <text x="160" y="164" class="sl dunkel">Elektronen im Kabel</text>`),
 hand: svg(H('hb2', '#20243a', '#3d3550'),
  `<rect width="320" height="180" fill="url(#hb2)"/>
   ${[60, 98, 132, 170, 204, 238, 268].map((x, i) => `<line x1="${x + 10}" y1="0" x2="${x - 6}" y2="${150 - i % 3 * 18}" stroke="#bfe7ff" stroke-width="1.3" opacity="${.35 + i % 3 * .2}"/>`).join('')}
@@ -90,7 +90,7 @@ daumen: svg(H('nb', '#0e1330', '#2a2550') + R('su', '#fff6c2', '#ff9d2e', .5, .5
   <circle cx="232" cy="96" r="52" fill="url(#er)"/><path d="M196 72 C210 64 226 70 232 62 C240 76 214 86 204 98Z M238 118 C254 110 268 118 272 108 C276 124 256 136 244 132Z" fill="#4f9a55"/>
   <path d="M232 96 m-52 0 a52 52 0 0 0 104 0 a52 52 0 0 0 -104 0" fill="rgba(5,10,30,.38)" transform="rotate(-90 232 96) translate(0 26)"/>
   <rect x="268" y="40" width="9" height="8" fill="#e8dccb" transform="rotate(48 272 44)"/>
-  <text x="232" y="170" class="sl">auch nachts, quer durch die Erde</text>`),
+  <text x="232" y="164" class="sl">auch nachts, quer durch die Erde</text>`),
 tank: svg(H('tb', '#2b2722', '#14120f'),
  `<rect width="320" height="180" fill="url(#tb)"/><path d="M0 0 H320 V24 Q160 4 0 24Z" fill="#3e372f"/>
   <rect x="70" y="34" width="180" height="130" rx="10" fill="#0d2440" stroke="#7a6a52" stroke-width="3"/>

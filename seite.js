@@ -4,6 +4,8 @@ const $ = id => document.getElementById(id), nachId = Object.fromEntries(T.map(t
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const symHtml = t => t.sub ? `${t.sym}<sub>${t.sub}</sub>` : t.sym;
 const KRAFT = {stark: 's', elektromagnetisch: 'e', schwach: 'w'};
+/* Spuren, die es nur im Teilchendetektor gibt (kurzlebige oder an Hadronen gebundene Teilchen) */
+const DETEKTOR = ['jet', 'jetb', 'top', 'knick', 'w', 'zz', 'h'];
 
 /* ---------- Kammer und Steckbrief ---------- */
 let ueb = null;
@@ -20,7 +22,7 @@ function waehle(id) {
     <p class="wwz">${ww}${t.ww ? '<span>macht mit:</span>' : ''}${teil}</p>
     <p class="grenze"><b>Grenze des Vergleichs:</b> ${t.grenze}</p></div>
    <figure class="szene">${SZ[t.szene]}<span class="schild">${t.schild}</span></figure>`;
-  if (!ueb) $('spur').innerHTML = `<span><b>Spur:</b> ${t.spurText}</span>`;
+  if (!ueb) $('spur').innerHTML = `<span><b>${DETEKTOR.includes(t.spur) ? 'Spur im Detektor' : 'Spur im Magnetfeld'}:</b> ${t.spurText}${DETEKTOR.includes(t.spur) ? ' <small>(So rekonstruiert ein Teilchendetektor am Beschleuniger. In der Nebelkammer der Schule sieht man das nicht.)</small>' : ''}</span>`;
 }
 /* Ansicht */
 const LEG = {
@@ -104,15 +106,15 @@ zeigeBau();
 const S = inner => `<svg viewBox="0 0 320 120" aria-hidden="true">${inner}</svg>`;
 const kugel = (x, y, r, f, t) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x - r * .3}" cy="${y - r * .35}" r="${r * .28}" fill="rgba(255,255,255,.45)"/>${t ? `<text x="${x}" y="${y + 1}" class="q">${t}</text>` : ''}`;
 const ST = [
- ['Protonen sind die kleinsten Bausteine der Materie.', '<b>Sie bestehen aus drei Quarks.</b> Schießt man schnelle Elektronen auf Protonen, prallen sie an drei harten Punkten ab – wie an Kernen in einer Kirsche. Das Proton ist zusammengesetzt aus u, u und d, gehalten von Gluonen. Fachbegriff: Hadron.',
+ ['Protonen sind die kleinsten Bausteine der Materie.', '<b>Sie bestehen aus drei Quarks.</b> Schießt man schnelle Elektronen auf Protonen, prallen sie an winzigen, harten Punkten im Inneren ab. Drei Quarks (u, u, d) bestimmen Ladung und Art des Protons. Dazu kommen Gluonen und kurzlebige Quark-Antiquark-Paare. Fachbegriff: Hadron.',
   S(`<circle cx="90" cy="60" r="46" fill="#3a2c48" stroke="#f3cd6e" stroke-width="2"/>${kugel(90, 38, 13, '#ff5d5d', 'u')}${kugel(70, 74, 13, '#4fd17e', 'u')}${kugel(110, 74, 13, '#5a9dff', 'd')}<path d="M170 60 h40" stroke="#efe7f8" stroke-width="2"/><text x="226" y="56">Proton = u u d</text><text x="226" y="76">nicht elementar</text>`)],
  ['Elektronen kreisen um den Kern wie Planeten um die Sonne.', '<b>Es gibt keine Bahn.</b> Man kann ein Elektron im Atom nicht auf einer Linie verfolgen. Man kann nur angeben, wo man es wahrscheinlich antrifft – eine Wolke um den Kern. Fachbegriff: Orbital (Aufenthaltsraum).',
   S(`<circle cx="70" cy="60" r="6" fill="#ff8f7a"/><ellipse cx="70" cy="60" rx="44" ry="26" fill="none" stroke="#efe7f8" stroke-dasharray="4 4"/><circle cx="114" cy="60" r="4" fill="#6aa8ff"/><path d="M40 30 L100 90 M100 30 L40 90" stroke="#ff7a7a" stroke-width="3"/><defs><radialGradient id="wo"><stop offset="0" stop-color="#6aa8ff" stop-opacity=".7"/><stop offset="1" stop-color="#6aa8ff" stop-opacity="0"/></radialGradient></defs><circle cx="230" cy="60" r="50" fill="url(#wo)"/><circle cx="230" cy="60" r="6" fill="#ff8f7a"/><text x="196" y="116">Wolke ✓</text>`)],
  ['Licht besteht aus winzigen Kügelchen mit Masse.', '<b>Photonen haben keine Ruhemasse.</b> Darum fliegen sie immer mit Lichtgeschwindigkeit. Energie und Impuls tragen sie trotzdem: Licht kann ein Sonnensegel im All anschieben. Fachbegriff: masseloses Austauschteilchen der elektromagnetischen Wechselwirkung.',
   S(`${[0, 1, 2].map(i => `<path d="M${30 + i * 60} 60 q8 -14 16 0 t16 0 t16 0" stroke="#fff4b8" stroke-width="2.5" fill="none"/>`).join('')}<text x="220" y="52">m = 0</text><text x="220" y="76">E = h · f</text>`)],
- ['Das Higgs gibt allem seine Masse.', '<b>Nur ein kleiner Teil.</b> Rechne nach: Zwei Up- und ein Down-Quark haben zusammen etwa 9 MeV, das Proton aber 938 MeV. Das Higgs-Feld erklärt die Ruhemassen der Elementarteilchen – beim Proton rund 1 %. Der Rest ist Energie der Quarks und Gluonen (E = mc²).',
+ ['Das Higgs gibt allem seine Masse.', '<b>Nur ein kleiner Teil.</b> Rechne nach: Zwei Up- und ein Down-Quark haben zusammen etwa 9 MeV, das Proton aber 938 MeV. Das Higgs-Feld erklärt die Ruhemassen von Quarks, geladenen Leptonen, W und Z – beim Proton sind das rund 1 %. Woher die winzige Neutrinomasse kommt, ist noch offen. Der Rest ist Energie der Quarks und Gluonen (E = mc²).',
   S(`<rect x="20" y="40" width="280" height="28" rx="6" fill="#3a2c48"/><rect x="20" y="40" width="4" height="28" fill="#f3cd6e"/><text x="20" y="30">Protonmasse 938 MeV</text><text x="20" y="90" style="fill:#f3cd6e">≈ 1 %: Quarkmassen (Higgs)</text><text x="20" y="110">≈ 99 %: Energie der Quarks und Gluonen</text>`)],
- ['Mit einem guten Mikroskop könnte man ein einzelnes Quark sehen.', '<b>Quarks kommen nie allein.</b> Zieht man zwei Quarks auseinander, steckt bald so viel Energie zwischen ihnen, dass ein neues Quark-Antiquark-Paar entsteht. Heraus kommen immer ganze Hadronen. Fachbegriff: Einschluss (Confinement).',
+ ['Mit einem guten Mikroskop könnte man ein einzelnes Quark sehen.', '<b>Quarks kommen nie allein.</b> Zieht man Quark und Antiquark auseinander, steckt bald so viel Energie zwischen ihnen, dass ein neues Quark-Antiquark-Paar entsteht. Heraus kommen immer ganze Hadronen. Fachbegriff: Einschluss (Confinement).',
   S(`${kugel(40, 60, 12, '#ff5d5d', 'q')}<path d="M54 60 q10 -10 20 0 t20 0 t20 0 t20 0" stroke="#f3cd6e" stroke-width="2" fill="none"/>${kugel(148, 60, 12, '#3fe0e0', 'q̄')}<path d="M170 60 h20" stroke="#efe7f8" stroke-width="2"/>${kugel(212, 60, 12, '#ff5d5d', 'q')}${kugel(240, 60, 12, '#3fe0e0', 'q̄')}${kugel(268, 60, 12, '#ff5d5d', 'q')}${kugel(296, 60, 12, '#3fe0e0', 'q̄')}<text x="210" y="100">zwei Mesonen</text>`)],
  ['Antimaterie ist Materie mit negativer Masse.', '<b>Gleiche Masse, entgegengesetzte Ladungen.</b> Antiwasserstoff fällt im Schwerefeld nach unten wie normaler Wasserstoff (am CERN 2023 gemessen). Treffen Teilchen und Antiteilchen aufeinander, wird ihre Energie zu neuen Teilchen, etwa zu Photonen. Fachbegriff: Annihilation.',
   S(`${kugel(70, 60, 16, '#6aa8ff', 'e⁻')}${kugel(130, 60, 16, '#ff8f7a', 'e⁺')}<path d="M160 60 h30" stroke="#efe7f8" stroke-width="2"/><path d="M200 50 q6 -10 12 0 t12 0 t12 0" stroke="#fff4b8" stroke-width="2" fill="none"/><path d="M200 74 q6 -10 12 0 t12 0 t12 0" stroke="#fff4b8" stroke-width="2" fill="none"/><text x="262" y="66">γ γ</text>`)],

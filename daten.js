@@ -1,6 +1,7 @@
 /* Teilchendaten: Massen nach PDG 2024 (Neutrino: KATRIN 2025), siehe RECHERCHE.md.
    ww: Ladungen, die das Teilchen trägt → Wechselwirkungen, an denen es teilnimmt (s = stark/Farbladung, e = elektrisch, w = schwach). */
 window.TEILCHEN = [
+ /* ort: 'kammer' = so auch in einer Nebelkammer mit Magnetfeld zu sehen; 'detektor' = nur im Teilchendetektor am Beschleuniger rekonstruiert */
  /* ---------- Quarks ---------- */
  {id:'u',sym:'u',name:'Up-Quark',gruppe:'quark',gen:1,ev:2.16e6,m:'2,2 MeV',q:'+2/3',qv:2/3,spin:'1/2',ww:'sew',spur:'jet',
   szene:'apfel',schild:'Apfel',satz:'Alles, was du anfassen kannst, enthält Up-Quarks: zwei in jedem Proton, eins in jedem Neutron.',
@@ -8,7 +9,7 @@ window.TEILCHEN = [
   spurText:'Jet: Ein einzelnes Quark zeigt sich nie. Es reißt sofort neue Quarks aus dem Nichts und zerstiebt zu einem Bündel aus Hadronen.'},
  {id:'d',sym:'d',name:'Down-Quark',gruppe:'quark',gen:1,ev:4.70e6,m:'4,7 MeV',q:'−1/3',qv:-1/3,spin:'1/2',ww:'sew',spur:'jet',
   szene:'wasser',schild:'Wasserglas',satz:'Ein Neutron besteht aus einem Up- und zwei Down-Quarks. Allein in einem Glas Wasser stecken rund 2·10²⁶ Down-Quarks.',
-  grenze:'Die Zahl ist gerundet. Und: Die Quarks machen nur etwa 1 % der Masse des Wassers aus.',
+  grenze:'Die Zahl gilt für ein Glas mit 250 ml und ist gerundet. Und: Die Quarks machen nur etwa 1 % der Masse des Wassers aus.',
   spurText:'Jet: Auch das Down-Quark erscheint nur gebündelt in Hadronen, nie als einzelne Spur.'},
  {id:'c',sym:'c',name:'Charm-Quark',gruppe:'quark',gen:2,ev:1.273e9,m:'1,27 GeV',q:'+2/3',qv:2/3,spin:'1/2',ww:'sew',spur:'jet',
   szene:'ring',schild:'Beschleuniger',satz:'Charm-Quarks entstehen nur bei sehr heftigen Stößen, etwa im 27 km langen Ring des LHC bei Genf.',
@@ -43,11 +44,11 @@ window.TEILCHEN = [
   szene:'daumen',schild:'Sonne',satz:'Jede Sekunde fliegen etwa 60 Milliarden Neutrinos aus der Sonne durch deinen Daumennagel – auch nachts, quer durch die Erde.',
   grenze:'Die Neutrinos durchdringen dich, ohne etwas anzustoßen. Von Milliarden reagiert im ganzen Leben kaum eines mit deinem Körper.',
   spurText:'Keine Spur: Neutrinos sind elektrisch neutral und spüren nur die schwache Wechselwirkung. Gestrichelt ist nur ihr gedachter Weg.'},
- {id:'vm',sym:'ν',sub:'μ',name:'Myon-Neutrino',gruppe:'lepton',gen:2,ev:0.45,m:'< 1 eV',q:'0',qv:0,spin:'1/2',ww:'w',spur:'keine',
+ {id:'vm',sym:'ν',sub:'μ',name:'Myon-Neutrino',gruppe:'lepton',gen:2,ev:0.45,m:'< 0,45 eV',q:'0',qv:0,spin:'1/2',ww:'w',spur:'keine',
   szene:'tank',schild:'Wassertank',satz:'Um Neutrinos nachzuweisen, baut man riesige Wassertanks tief unter der Erde und wartet auf seltene Lichtblitze.',
   grenze:'Den Lichtblitz erzeugt nicht das Neutrino selbst, sondern ein geladenes Teilchen, das es angestoßen hat.',
   spurText:'Keine Spur: Das Myon-Neutrino fliegt unsichtbar durch die Kammer.'},
- {id:'vt',sym:'ν',sub:'τ',name:'Tau-Neutrino',gruppe:'lepton',gen:3,ev:0.45,m:'< 1 eV',q:'0',qv:0,spin:'1/2',ww:'w',spur:'keine',
+ {id:'vt',sym:'ν',sub:'τ',name:'Tau-Neutrino',gruppe:'lepton',gen:3,ev:0.45,m:'< 0,45 eV',q:'0',qv:0,spin:'1/2',ww:'w',spur:'keine',
   szene:'erde',schild:'Erde',satz:'Unterwegs wechseln Neutrinos ihre Sorte. Das geht nur, weil sie eine – winzige – Masse haben.',
   grenze:'Die Neutrinos „verwandeln“ sich nicht wie ein Lebewesen; ihre Sorte ist eine Mischung, die sich beim Fliegen verschiebt.',
   spurText:'Keine Spur: Auch das Tau-Neutrino ist unsichtbar. Erst im Jahr 2000 wurde es nachgewiesen.'},
@@ -60,7 +61,7 @@ window.TEILCHEN = [
   szene:'lampe',schild:'Taschenlampe',satz:'Licht besteht aus Photonen. Photonen vermitteln auch die Kraft, die einen Magneten am Kühlschrank hält.',
   grenze:'Beim Magneten fliegen keine Lichtteilchen hin und her, die man sehen könnte. „Austausch“ ist eine Sprechweise für die Rechnung.',
   spurText:'Unsichtbar, dann ein V: Das neutrale Photon zeigt sich erst, wenn es ein Elektron-Positron-Paar erzeugt – zwei Spiralen, entgegengesetzt gekrümmt.'},
- {id:'Z',sym:'Z',name:'Z-Boson',gruppe:'boson',ev:91.19e9,m:'91,2 GeV',q:'0',qv:0,spin:'1',ww:'w',spur:'zz',kraft:'schwach',
+ {id:'Z',sym:'Z',name:'Z-Boson',gruppe:'boson',ev:91.19e9,m:'91,2 GeV',q:'0',qv:0,spin:'1',ww:'',spur:'zz',kraft:'schwach',
   szene:'waage-z',schild:'97 Protonen',satz:'Das Z-Boson vermittelt die schwache Wechselwirkung ohne Ladungsänderung. Es ist so schwer wie etwa 97 Protonen.',
   grenze:'Die Waage vergleicht nur Massen. Ein Z-Boson lebt weniger als 10⁻²⁴ Sekunden und liegt nie auf einer Waage.',
   spurText:'Zerfall: Das neutrale Z zeigt keine eigene Spur. Es zerfällt sofort, hier in zwei Myonen mit entgegengesetzter Ladung.'},
@@ -70,9 +71,9 @@ window.TEILCHEN = [
   spurText:'Zerfall mit Lücke: Das W zerfällt in ein geladenes Lepton (Spur) und ein Neutrino (unsichtbar) – Energie fehlt in der Bilanz.'},
  /* ---------- Higgs ---------- */
  {id:'H',sym:'H',name:'Higgs-Boson',gruppe:'higgs',ev:125.2e9,m:'125 GeV',q:'0',qv:0,spin:'0',ww:'w',spur:'h',
-  szene:'honig',schild:'Honig',satz:'Das Higgs-Feld gibt den Elementarteilchen ihre Ruhemasse. Das Higgs-Boson ist eine Welle in diesem Feld, 2012 am CERN entdeckt.',
+  szene:'honig',schild:'Honig',satz:'Das Higgs-Feld gibt Quarks, geladenen Leptonen sowie W und Z ihre Ruhemasse. Das Higgs-Boson ist eine Welle in diesem Feld, 2012 am CERN entdeckt.',
   grenze:'Im Honig wird ein Löffel gebremst. Im Higgs-Feld wird nichts gebremst – und deine eigene Masse stammt fast ganz aus der Energie in Protonen und Neutronen.',
-  spurText:'Zerfall: Das Higgs zerfällt sofort, zum Beispiel über zwei Z-Bosonen in vier Myonen.'}
+  spurText:'Zerfall: Das Higgs zerfällt sofort, zum Beispiel über zwei Z-Bosonen (eines davon virtuell, denn 2 · 91 GeV ist mehr als 125 GeV) in vier Myonen.'}
 ];
 
 window.GRUPPEN = {quark:['Quark','#f2977f'],lepton:['Lepton','#6fd0b9'],boson:['Austauschteilchen','#b7a2ff'],higgs:['Higgs','#f3cd6e']};
