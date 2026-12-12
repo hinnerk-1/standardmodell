@@ -18,7 +18,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .unter{margin:0;max-width:520px;color:var(--leise);font-size:15.5px;text-align:right}
 
 /* ---------- Held: Kammer + Feld, ein Bildschirm ---------- */
-.held{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;height:calc(100svh - 112px);min-height:600px;max-height:920px}
+.held{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,42vw,520px);gap:24px;height:calc(100svh - 112px);min-height:600px;max-height:920px}
 .kspalte{display:flex;flex-direction:column;gap:8px;min-height:0}
 .kammer{position:relative;flex:1;min-height:0}
 .kammer canvas{position:absolute;display:block}
@@ -120,7 +120,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .fuss{margin:48px 0 32px;padding-top:16px;border-top:1px solid var(--linie);color:var(--leise);font-size:14px}
 
 /* Breite Bildschirme: Szene flacher, damit der Steckbrief samt Grenze ohne Scrollen passt */
-@media (min-width:961px){.feld .szene{aspect-ratio:2/1}}
+@media (min-width:961px){.feld .szene{aspect-ratio:11/5}}
 .spur small{display:block;margin-top:2px;font-size:13.5px;color:var(--leise)}
 /* ---------- iPad hoch und schmaler ---------- */
 @media (max-width:960px){
@@ -174,3 +174,14 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .hadron .fn{font:600 11px var(--sans);fill:#e8def4;text-anchor:middle}
 .legende .hohl i{background:transparent;border:1.5px dashed rgba(230,220,245,.75);box-shadow:none}
 .legende .tipp{flex-basis:100%;font-size:13px}
+/* Breite Bildschirme: Steckbrief kompakter, damit die Grenze des Vergleichs ohne Scrollen sichtbar bleibt */
+@media (min-width:961px){
+ .feld{gap:8px}
+ .detail{gap:8px}
+ .detail h2{font-size:26px}
+ .werte div{padding:6px 12px}
+ .satz{font-size:15.5px}
+ .legende{gap:4px 12px;font-size:13px}
+ .feld{padding:12px 16px}
+ .grenze{font-size:14px}
+}

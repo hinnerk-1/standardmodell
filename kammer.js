@@ -148,7 +148,7 @@ window.Kammer = function (wrap, opt) {
     ctx.fillStyle = '#1a1022'; ctx.font = `600 ${fs}px "Noto Serif Display", Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (t.sub) { ctx.fillText(t.sym, x - fs * .16, y - fs * .04); ctx.font = `600 ${fs * .55}px "Noto Serif Display", Georgia, serif`; ctx.fillText(t.sub, x + fs * .3, y + fs * .22); } else ctx.fillText(t.sym, x, y + fs * .02);
     /* Wert darunter (nur bei genug Platz) */
-    if (R > 230 && ans !== 'gruppen' && ans !== 'kraefte') { const w = ans === 'masse' ? t.m : ans === 'ladung' ? t.q : t.spin; ctx.font = `500 ${Math.max(12, R * .03)}px "Fira Mono", monospace`; ctx.fillStyle = 'rgba(240,234,248,.9)'; ctx.fillText(w, x, y + r * (ans === 'masse' ? 1.75 : 1.55)); }
+    if (R > 230 && ans !== 'gruppen' && ans !== 'kraefte') { const w = ans === 'masse' ? t.m : ans === 'ladung' ? t.q : t.spin; ctx.font = `500 ${Math.max(12, R * .03)}px "Fira Mono", monospace`; ctx.fillStyle = 'rgba(240,234,248,.9)'; if (t.gruppe === 'lepton' && t.gen === 3) { /* darunter liegt das Quark: Wert seitlich nach außen */ const li = t.x < 0; ctx.textAlign = li ? 'right' : 'left'; ctx.fillText(w, x + (li ? -1 : 1) * r * (ans === 'masse' ? 1.45 : 1.25), y); ctx.textAlign = 'center'; } else ctx.fillText(w, x, y + r * (ans === 'masse' ? 1.75 : 1.55)); }
     if (m) { ctx.beginPath(); ctx.arc(x, y, r * 1.22, 0, 7); ctx.strokeStyle = m === 'ok' ? '#7ef0a8' : '#ff7a7a'; ctx.lineWidth = 3; ctx.stroke(); }
     if (hover === t.id && !gew) { ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, 7); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5; ctx.stroke(); }
     ctx.restore();

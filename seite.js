@@ -27,10 +27,10 @@ function waehle(id) {
 /* Ansicht */
 const LEG = {
   gruppen: () => Object.values(G).map(([n, f]) => `<span style="--k:${f}"><i></i>${n}</span>`).join(''),
-  masse: () => { const pos = e => ((Math.log10(e) - KF.LOG0) / (KF.LOG1 - KF.LOG0) * 100).toFixed(1); return `<div class="balken"><div class="verlauf" style="background:linear-gradient(90deg,${KF.SKALA.join(',')})"></div><div class="marken" style="position:relative;height:16px">${[['1 eV', 1], ['1 keV', 1e3], ['1 MeV', 1e6], ['1 GeV', 1e9]].map(([s, e]) => `<span style="position:absolute;left:${pos(e)}%;transform:translateX(-${pos(e) > 90 ? 100 : 50}%)">${s}</span>`).join('')}</div></div><span class="hohl"><i></i>masselos: leere Kugel (nur γ und g)</span><span>Neutrinos: winzig, aber nicht null</span>`; },
+  masse: () => { const pos = e => ((Math.log10(e) - KF.LOG0) / (KF.LOG1 - KF.LOG0) * 100).toFixed(1); return `<div class="balken"><div class="verlauf" style="background:linear-gradient(90deg,${KF.SKALA.join(',')})"></div><div class="marken" style="position:relative;height:16px">${[['1 eV', 1], ['1 keV', 1e3], ['1 MeV', 1e6], ['1 GeV', 1e9]].map(([s, e]) => `<span style="position:absolute;left:${pos(e)}%;transform:translateX(-${pos(e) > 90 ? 100 : 50}%)">${s}</span>`).join('')}</div></div><span class="hohl"><i></i>masselos (γ, g)</span><span>Neutrinos: winzig, nicht null</span>`; },
   ladung: () => [['−1', '#6aa8ff'], ['−1/3', '#a9c8ff'], ['0', '#8f889e'], ['+2/3', '#ffb7a6'], ['+1', '#ff8f7a']].map(([s, f]) => `<span style="--k:${f}"><i></i>${s}</span>`).join('') + '<span>W: ±1</span>',
   spin: () => [['0 · Higgs', '#f3cd6e'], ['1/2 · Materie', '#7fd3c2'], ['1 · Austausch', '#b7a2ff']].map(([s, f]) => `<span style="--k:${f}"><i></i>${s}</span>`).join(''),
-  kraefte: () => Object.values(WW).map(([n, l, f]) => `<span style="--k:${f}"><i></i>${l} → ${n}</span>`).join('') + '<span class="hohl"><i></i>Schwerkraft → kein Teilchen im Standardmodell</span><span class="tipp">Tippe ein Austauschteilchen an: Es leuchten alle, die seine Ladung tragen.</span>'
+  kraefte: () => Object.values(WW).map(([n, l, f]) => `<span style="--k:${f}"><i></i>${l} → ${n}</span>`).join('') + '<span class="hohl"><i></i>Schwerkraft: kein Teilchen</span>'
 };
 function ansicht(a) { K.ansicht(a); document.querySelectorAll('.seg>button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === a)); $('legende').innerHTML = LEG[a](); }
 document.querySelectorAll('.seg>button').forEach(b => b.addEventListener('click', () => ansicht(b.dataset.a)));

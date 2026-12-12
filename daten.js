@@ -66,13 +66,13 @@ window.TEILCHEN = [
   grenze:'Die Waage vergleicht nur Massen. Ein Z-Boson lebt weniger als 10⁻²⁴ Sekunden und liegt nie auf einer Waage.',
   spurText:'Zerfall: Das neutrale Z zeigt keine eigene Spur. Es zerfällt sofort, hier in zwei Myonen mit entgegengesetzter Ladung.'},
  {id:'W',sym:'W',name:'W-Boson',gruppe:'boson',ev:80.37e9,m:'80,4 GeV',q:'±1',qv:1,spin:'1',ww:'ew',spur:'w',kraft:'schwach',
-  szene:'sonne',schild:'Sonne',satz:'Ohne W-Bosonen keine Sonne: Bei der Fusion wird ein Proton zum Neutron – ein Up-Quark wird zum Down-Quark.',
-  grenze:'In der Sonne fliegen keine W-Bosonen herum. Sie tauchen bei der Umwandlung nur als virtuelle Teilchen in der Rechnung auf.',
+  szene:'sonne',schild:'Sonne',satz:'Ohne W-Bosonen keine Sonne: Bei der Fusion wird ein Up- zum Down-Quark und so ein Proton zum Neutron.',
+  grenze:'Freie W-Bosonen gibt es in der Sonne nicht. Sie treten nur als virtuelle Teilchen in der Rechnung auf.',
   spurText:'Zerfall mit Lücke: Das W zerfällt in ein geladenes Lepton (Spur) und ein Neutrino (unsichtbar) – Energie fehlt in der Bilanz.'},
  /* ---------- Higgs ---------- */
  {id:'H',sym:'H',name:'Higgs-Boson',gruppe:'higgs',ev:125.2e9,m:'125 GeV',q:'0',qv:0,spin:'0',ww:'w',spur:'h',
-  szene:'honig',schild:'Honig',satz:'Das Higgs-Feld gibt Quarks, geladenen Leptonen sowie W und Z ihre Ruhemasse. Das Higgs-Boson ist eine Welle in diesem Feld, 2012 am CERN entdeckt.',
-  grenze:'Im Honig wird ein Löffel gebremst. Im Higgs-Feld wird nichts gebremst – und deine eigene Masse stammt fast ganz aus der Energie in Protonen und Neutronen.',
+  szene:'honig',schild:'Honig',satz:'Das Higgs-Feld gibt Quarks, geladenen Leptonen, W und Z ihre Ruhemasse. Das Higgs-Boson, eine Welle in diesem Feld, wurde 2012 am CERN entdeckt.',
+  grenze:'Im Honig wird ein Löffel gebremst, im Higgs-Feld nichts. Und deine Masse stammt fast ganz aus der Energie in Protonen und Neutronen.',
   spurText:'Zerfall: Das Higgs zerfällt sofort, zum Beispiel über zwei Z-Bosonen (eines davon virtuell, denn 2 · 91 GeV ist mehr als 125 GeV) in vier Myonen.'}
 ];
 
