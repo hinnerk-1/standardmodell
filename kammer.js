@@ -109,13 +109,27 @@ window.Kammer = function (wrap, opt) {
 
   function perle(t, jetzt) {
     const x = C + t.x * R, y = C + t.y * R, r = t.rr * R, gew = sel === t.id, f = farbe(t, ans), m = mark[t.id];
-    const ruhig = sel && !gew && !m;
+    /* Kräfte-Ansicht: zum gewählten Austauschteilchen leuchten alle, die seine Ladung tragen (und umgekehrt) */
+    let teil = false;
+    if (ans === 'kraefte' && sel) { const s = nachId[sel], KC = {stark: 's', elektromagnetisch: 'e', schwach: 'w'};
+      teil = s.kraft ? t.ww.includes(KC[s.kraft]) : !!(t.kraft && s.ww.includes(KC[t.kraft])); }
+    const ruhig = sel && !gew && !m && !teil;
+    const hohl = ans === 'masse' && t.ev === 0;
     /* ruhige Perlen bleiben deckend: Spuren laufen sichtbar darunter, nicht hindurch */
     if (ruhig) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#1b1424'; ctx.fill(); }
     ctx.save(); ctx.globalAlpha = ruhig ? .62 : 1;
     /* Schatten auf dem Kammerboden */
     ctx.beginPath(); ctx.ellipse(x + r * .18, y + r * .32, r * 1.02, r * .9, 0, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
     if (gew) { const p = 1; ctx.save(); ctx.shadowColor = G[t.gruppe][1]; ctx.shadowBlur = r * 1.6 * p; ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fill(); ctx.restore(); }
+    /* Masselos: leere Glaskugel, nur Umriss */
+    if (hohl) {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = 'rgba(18,13,24,.92)'; ctx.fill();
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(230,220,245,.75)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+      const fs = Math.max(13, r * 1.12); ctx.fillStyle = 'rgba(240,234,248,.92)'; ctx.font = `600 ${fs}px "Noto Serif Display", Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t.sym, x, y + fs * .02);
+      if (R > 230) { ctx.font = `500 ${Math.max(12, R * .03)}px "Fira Mono", monospace`; ctx.fillText('0', x, y + r * 1.75); }
+      if (m) { ctx.beginPath(); ctx.arc(x, y, r * 1.22, 0, 7); ctx.strokeStyle = m === 'ok' ? '#7ef0a8' : '#ff7a7a'; ctx.lineWidth = 3; ctx.stroke(); }
+      ctx.restore(); return;
+    }
     /* Glasperle */
     const kern = f || '#ff8f7a';
     let g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r * 1.05);

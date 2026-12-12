@@ -41,7 +41,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .legende{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;color:var(--leise);min-height:24px}
 .legende span{display:inline-flex;align-items:center;gap:8px}
 .legende i{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none;box-shadow:inset -2px -2px 3px rgba(0,0,0,.3)}
-.legende .balken{flex:1;display:grid;gap:4px}
+.legende .balken{flex:1 1 100%;display:grid;gap:4px}
 .legende .verlauf{height:10px;border-radius:6px}
 .legende .marken{display:flex;justify-content:space-between;font:500 12px var(--mono);white-space:nowrap}
 .detail{display:flex;flex-direction:column;gap:12px}
@@ -113,6 +113,7 @@ h1{font-size:clamp(28px,3.4vw,40px)}
 .stein .loes[hidden]{display:none}
 .stein .loes{display:flex;flex-direction:column;gap:8px;font-size:15.5px;color:var(--leise)}
 .stein .loes b{color:var(--text)}
+.stein .loes{margin:0}
 .stein svg{width:100%;height:auto;border-radius:12px;background:#120d18}
 .stein svg text{font:600 12px var(--sans);fill:#efe7f8}
 .stein svg .q{font:700 13px var(--serif);fill:#1a1022;text-anchor:middle;dominant-baseline:middle}
@@ -156,3 +157,20 @@ h1{font-size:clamp(28px,3.4vw,40px)}
  .qk{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Baukasten: Masse, Innen, Farbe als Name */
+.masse{display:grid;gap:6px;margin:0 0 16px;max-width:420px}
+.masse:empty{display:none}
+.mzeile{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline;font-size:15px}
+.mzeile span{color:var(--leise)}.mzeile b{font:500 17px var(--mono);text-align:right}
+.mzeile small{grid-column:1/-1;color:var(--leise);font-size:13.5px}
+.mbalken{height:12px;border-radius:6px;background:rgba(240,230,255,.12);overflow:hidden}
+.mbalken i{display:block;height:100%;background:var(--gold)}
+.bau .zeile.zwei{margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bau .zeile .knopf[hidden]{display:none}
+.knopf[aria-pressed=true]{background:#efe7f8;color:#1b1424;border-color:#efe7f8}
+.hadron .kl{font:600 9px var(--sans);fill:#1a1022;text-anchor:middle;dominant-baseline:middle}
+.hadron .kq{font:700 18px var(--serif);fill:#15101c;text-anchor:middle;dominant-baseline:middle}
+.hadron .kl2{font:500 12.5px var(--sans);fill:#e8def4;text-anchor:middle}
+.hadron .fn{font:600 11px var(--sans);fill:#e8def4;text-anchor:middle}
+.legende .hohl i{background:transparent;border:1.5px dashed rgba(230,220,245,.75);box-shadow:none}
+.legende .tipp{flex-basis:100%;font-size:13px}
